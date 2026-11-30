@@ -4,8 +4,8 @@
 /**
  * esbuild configuration for CodeTrust VS Code extension.
  *
- * Bundles all TypeScript source into a single minified file.
- * Purpose: IP protection — prevents trivial source extraction from .vsix.
+ * Bundles all TypeScript source into a single minified file so the
+ * extension loads fast and the .vsix stays small.
  *
  * Usage:
  *   npm run bundle       (production — minified, no source maps)

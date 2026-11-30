@@ -34,9 +34,8 @@ licenses for compliance.
 ## VS Code Extension
 
 The extension has no runtime dependencies (`extension/package.json` has an
-empty `dependencies` field) — the published `.vsix` ships a minified,
-obfuscated bundle of first-party CodeTrust code only, no third-party runtime
-code. `extension/package.json` and its `package-lock.json` list build-time
+empty `dependencies` field) — the published `.vsix` ships a minified
+bundle of first-party CodeTrust code only, no third-party runtime code. `extension/package.json` and its `package-lock.json` list build-time
 tooling only (esbuild, TypeScript, vsce, mocha, and similar), used to produce
 the bundle but never shipped in it.
 

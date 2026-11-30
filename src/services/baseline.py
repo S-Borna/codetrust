@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Snapshot-based baseline for first-scan friction reduction.
 
 When a user runs `codetrust scan` for the first time on a project, all existing

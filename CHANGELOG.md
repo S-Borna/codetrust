@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Relicensed under the Apache License 2.0** — the source is open and contributions are welcome without a CLA (see `CONTRIBUTING.md`)
+- **Readable builds** — the VS Code extension bundle is no longer obfuscated (esbuild minification only), the Cython build script is removed, and the PyPI source distribution now ships the Python source
+
 ### Planned
 
 - Policy packs for SOC 2 / ISO 27001 / PCI-DSS presets

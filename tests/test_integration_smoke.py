@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Integration smoke tests — verify that framework wrappers actually execute
 governance checks end-to-end, not just that internal methods exist.
 

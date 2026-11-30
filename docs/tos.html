@@ -108,13 +108,19 @@
         <a href="/" class="back-link">&larr; Back to CodeTrust</a>
 
         <h1>Terms of Service</h1>
-        <p class="meta">Effective Date: February 20, 2026 &middot; Last Updated: August 15, 2026</p>
+        <p class="meta">Effective Date: February 20, 2026 &middot; Last Updated: November 30, 2026</p>
 
-        <p>These Terms of Service ("Terms") govern your access to and use of the CodeTrust platform,
-            including the CLI tool, REST API, VS Code extension, MCP servers, GitHub Action, and website
-            (collectively, the "Service"), operated by Said Borna ("Owner", "we", "us").</p>
+        <p>These Terms of Service ("Terms") govern your access to and use of the hosted CodeTrust
+            platform, including the REST API, dashboard, accounts, license keys, and website, and the
+            CodeTrust name and logo (collectively, the "Service"), operated by Said Borna ("Owner", "we", "us").</p>
 
-        <p>By installing, accessing, or using any part of the Service, you agree to be bound by these Terms.
+        <p>The CodeTrust source code, including the CLI tool, VS Code extension, MCP servers, and GitHub
+            Action, is open source under the
+            <a href="https://github.com/S-Borna/codetrust/blob/main/LICENSE">Apache License, Version 2.0</a>.
+            Your use, copying, modification, and distribution of that code is governed by that license,
+            not by these Terms.</p>
+
+        <p>By accessing or using any part of the Service, you agree to be bound by these Terms.
             If you do not agree, do not use the Service.</p>
 
         <h2>1. License Grant</h2>
@@ -124,37 +130,29 @@
 
         <h3>1.1 Permitted Use</h3>
         <ul>
-            <li>Install and use the CLI tool (<code>pip install codetrust</code>) in your development environment</li>
-            <li>Install and use the VS Code extension from the Visual Studio Marketplace</li>
-            <li>Use the MCP servers for AI governance enforcement in your IDE</li>
-            <li>Integrate the GitHub Action in your CI/CD pipelines</li>
-            <li>Access the REST API within published rate limits</li>
+            <li>Access the REST API and dashboard within published rate limits</li>
+            <li>Connect the CLI tool, VS Code extension, MCP servers, and GitHub Action to the Service with your API key or license key</li>
         </ul>
 
         <h3>1.2 Restrictions</h3>
-        <p>You may NOT:</p>
+        <p>These restrictions apply to the Service, not to the source code. You may NOT:</p>
         <ul>
-            <li>Reverse engineer, decompile, disassemble, or attempt to derive the source code of the Service</li>
-            <li>Copy, modify, adapt, or create derivative works based on the Service or its components</li>
-            <li>Redistribute, sublicense, rent, lease, or lend the Service to third parties</li>
-            <li>Remove, alter, or obscure any copyright notices, proprietary markings, or branding</li>
-            <li>Use the Service to build a competing product or service</li>
-            <li>Extract rules, patterns, algorithms, or detection logic for use outside the Service</li>
-            <li>Circumvent, disable, or interfere with license validation, telemetry, or security features</li>
-            <li>Use automated tools to scrape, mirror, or download the Service's rule sets or analysis logic</li>
+            <li>Resell, sublicense, rent, lease, or lend access to the Service to third parties</li>
+            <li>Circumvent, disable, or interfere with the Service's rate limits, access controls, or security features</li>
+            <li>Use automated tools to scrape or mirror the Service</li>
             <li>Share API keys, license keys, or access credentials with unauthorized parties</li>
         </ul>
 
         <h2>2. Intellectual Property</h2>
 
-        <p>The Service, including all source code, detection rules, algorithms, documentation, branding,
-            trademarks, and trade secrets, is the exclusive property of Said Borna and is protected by
-            copyright law, trade secret law, and international intellectual property treaties.</p>
+        <p>The CodeTrust source code is licensed under the Apache License, Version 2.0. Nothing in these
+            Terms limits the rights that license gives you.</p>
 
-        <p>The CodeTrust name, logo, and all associated branding are trademarks of Said Borna.
-            You may not use these marks without prior written permission.</p>
+        <p>The CodeTrust name, logo, and all associated branding are trademarks of Said Borna. The Apache
+            License does not grant rights to them. You may not use these marks without prior written
+            permission, except to describe the origin of the software as the Apache License allows.</p>
 
-        <p>All rights not expressly granted in these Terms are reserved by the Owner.</p>
+        <p>All rights in the Service not expressly granted in these Terms are reserved by the Owner.</p>
 
         <h2>3. API and Service Usage</h2>
 
@@ -202,13 +200,13 @@
             <li>Client version</li>
         </ul>
         <p>Installations without a valid license operate in a limited capacity with a reduced
-            rule set. Disabling or circumventing license validation is a violation of these Terms.</p>
+            rule set.</p>
 
         <h2>6. Contributions</h2>
 
-        <p>All contributions to the CodeTrust codebase require signing the
-            <a href="https://github.com/S-Borna/codetrust/blob/main/CLA.md">Contributor License Agreement</a>
-            (CLA), which grants the Owner perpetual, worldwide, non-exclusive rights to the contribution.
+        <p>Contributions to the CodeTrust codebase are licensed under the
+            <a href="https://github.com/S-Borna/codetrust/blob/main/LICENSE">Apache License, Version 2.0</a>,
+            as described in <a href="https://github.com/S-Borna/codetrust/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.
         </p>
 
         <h2>7. Disclaimer of Warranties</h2>
@@ -237,7 +235,6 @@
             cause, with or without notice. Upon termination:</p>
         <ul>
             <li>Your license to use the Service immediately ends</li>
-            <li>You must uninstall all CodeTrust components</li>
             <li>Provisions that by their nature should survive (including IP, liability,
                 and dispute resolution) shall survive termination</li>
         </ul>

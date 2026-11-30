@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Conformity Assessment — EU AI Act Article 43 compliance.
 
 Runs ALL governance checks and produces a dated, versioned, signed report:

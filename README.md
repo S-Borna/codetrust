@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://pypi.org/project/codetrust/"><img src="https://img.shields.io/pypi/v/codetrust?style=flat-square&color=38d8fd" alt="PyPI"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=SaidBorna.codetrust"><img src="https://img.shields.io/visual-studio-marketplace/v/SaidBorna.codetrust?style=flat-square&color=5bca78" alt="VS Code Marketplace"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Proprietary-333?style=flat-square" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-333?style=flat-square" alt="License: Apache 2.0"></a>
 </p>
 
 <p align="center">
@@ -368,4 +368,4 @@ PII detection (16 categories, GDPR compliance). Data classification with model r
 
 **Support:** [codetrust.ai/report.html](https://codetrust.ai/report.html) · **Security:** [SECURITY.md](SECURITY.md) · **Third-party licenses:** [NOTICE.md](NOTICE.md) · **Privacy:** [codetrust.ai/privacy.html](https://codetrust.ai/privacy.html) · **Terms:** [codetrust.ai/tos.html](https://codetrust.ai/tos.html)
 
-**License** — Proprietary. Copyright (c) 2026 Said Borna. All rights reserved.
+**License** — [Apache License 2.0](LICENSE). Copyright (c) 2026 Said Borna. Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).

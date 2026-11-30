@@ -7,7 +7,7 @@ name = "codetrust"
 version = "4.2.0"
 description = "AI Governance Enforcement Platform — 9 enforcement layers, 2,928 scan rules, real-time agent interception, hallucination detection (95%), PII detection (16 categories), compliance (OWASP 10/10, EU AI Act 7/7, NIST 4/4), agent integrity verification, guided remediation, governance dashboard. CLI, VS Code extension, GitHub Action, MCP server."
 readme = "README.md"
-license = "LicenseRef-Proprietary"
+license = "Apache-2.0"
 requires-python = ">=3.12"
 authors = [
     { name = "Said Borna", email = "contact@codetrust.ai" },
@@ -16,7 +16,6 @@ keywords = ["mcp", "ai-governance", "governance", "code-quality", "verification"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "License :: Other/Proprietary License",
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: Quality Assurance",
 ]
@@ -148,9 +147,9 @@ artifacts = ["src/templates/CLAUDE.md"]
 # from the source tree, not this wheel).
 exclude = ["src/api.py"]
 
-# IP Protection: Do NOT publish sdist — wheel-only distribution.
-# Source distributions expose the full source tree as readable .py files.
-# To build: python -m build --wheel
-# See: LICENSE, SECURITY.md
+# Source distribution: the Python source plus readme and license files
+# (pyproject.toml, README.md, LICENSE and NOTICE.md are added by hatch).
 [tool.hatch.build.targets.sdist]
-exclude = ["*"]
+include = ["/src", "/CHANGELOG.md"]
+# Gitignored product template, see the wheel target above.
+artifacts = ["src/templates/CLAUDE.md"]

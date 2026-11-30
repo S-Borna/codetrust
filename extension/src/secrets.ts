@@ -1,5 +1,5 @@
-// Copyright (c) Said Borna. All rights reserved.
-// Proprietary — see LICENSE for terms.
+// Copyright (c) Said Borna.
+// Licensed under the Apache License, Version 2.0. See LICENSE.
 import * as vscode from "vscode";
 
 const STORAGE_ID = "codetrust." + String.fromCharCode(97, 112, 105, 75, 101, 121);

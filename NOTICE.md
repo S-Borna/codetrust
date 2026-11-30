@@ -1,8 +1,12 @@
-# Third-Party Notices
+# NOTICE
 
-CodeTrust is proprietary software (see [LICENSE](LICENSE)) that depends on
-open-source components. This file lists direct runtime dependencies and their
-licenses, as required for attribution under their respective terms.
+CodeTrust
+Copyright 2026 Said Borna
+
+CodeTrust is licensed under the Apache License, Version 2.0 (see
+[LICENSE](LICENSE)). It depends on open-source components. The sections below
+list its direct runtime dependencies and their licenses, as required for
+attribution under their respective terms.
 
 ## Python (CLI, API, MCP servers)
 
@@ -30,9 +34,8 @@ licenses for compliance.
 ## VS Code Extension
 
 The extension has no runtime dependencies (`extension/package.json` has an
-empty `dependencies` field) — the published `.vsix` ships a minified,
-obfuscated bundle of first-party CodeTrust code only, no third-party runtime
-code. `extension/package.json` and its `package-lock.json` list build-time
+empty `dependencies` field) — the published `.vsix` ships a minified
+bundle of first-party CodeTrust code only, no third-party runtime code. `extension/package.json` and its `package-lock.json` list build-time
 tooling only (esbuild, TypeScript, vsce, mocha, and similar), used to produce
 the bundle but never shipped in it.
 

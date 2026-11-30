@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """End-to-end smoke test for reduced-mode scanning via cmd_scan.
 
 Unit tests cover the rule filter and the gate in isolation. This test

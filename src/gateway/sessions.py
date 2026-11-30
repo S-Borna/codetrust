@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Session grouping — turn the flat audit log into reviewable agent sessions.
 
 A "session" is a coherent unit of AI-agent activity: the scans, gateway checks,

@@ -1,4 +1,4 @@
-# Copyright (c) Said Borna. All rights reserved.
+# Copyright (c) Said Borna.
 """Tests for the function signature validation engine."""
 
 

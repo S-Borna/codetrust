@@ -1,5 +1,5 @@
-// Copyright (c) Said Borna. All rights reserved.
-// Proprietary — see LICENSE for terms.
+// Copyright (c) Said Borna.
+// Licensed under the Apache License, Version 2.0. See LICENSE.
 /**
  * Diagnostic provider for the CodeTrust VS Code extension.
  * Converts API findings into VS Code diagnostics (squiggly lines).

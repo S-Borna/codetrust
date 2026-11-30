@@ -4,7 +4,7 @@
     "description": "AI Governance Enforcement Platform — real-time agent interception, 2,928 scan rules, 9 enforcement layers, guided remediation. Intercepts AI agent actions BEFORE execution. Hallucination detection, PII protection, agent integrity verification.",
     "version": "4.2.0",
     "publisher": "SaidBorna",
-    "license": "SEE LICENSE IN LICENSE",
+    "license": "Apache-2.0",
     "icon": "images/icon.png",
     "homepage": "https://codetrust.ai",
     "repository": {
@@ -272,7 +272,7 @@
         "vscode:prepublish": "node ./scripts/check-release-sync.js && npm run bundle",
         "verify:trust-dod": "node ./scripts/verify-trust-dod.js",
         "compile": "tsc -p ./",
-        "bundle": "node ./scripts/esbuild.js && node ./scripts/obfuscate.js",
+        "bundle": "node ./scripts/esbuild.js",
         "watch": "tsc -watch -p ./",
         "lint": "eslint src --ext ts",
         "pretest": "npm run compile",
@@ -290,7 +290,6 @@
         "@vscode/vsce": "^3.9.2",
         "eslint": "^8.56.0",
         "esbuild": "^0.28.2",
-        "javascript-obfuscator": "^4.1.0",
         "mocha": "^10.3.0",
         "typescript": "^5.3.3"
     },

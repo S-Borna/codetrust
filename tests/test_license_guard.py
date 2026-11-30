@@ -1,5 +1,5 @@
-# Copyright (c) Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Tests for the license guard module (src/services/license_guard.py)."""
 
 from __future__ import annotations

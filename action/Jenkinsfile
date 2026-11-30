@@ -1,4 +1,4 @@
-// Copyright (c) Said Borna. All rights reserved.
+// Copyright (c) Said Borna.
 //
 // CodeTrust Jenkins Pipeline
 // Scans code for anti-patterns, security issues, and hallucinated packages.

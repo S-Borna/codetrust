@@ -1,4 +1,4 @@
-# Copyright (c) Said Borna. All rights reserved.
+# Copyright (c) Said Borna.
 """Multi-workspace governance registry — aggregated posture API.
 
 Stores workspace registrations and computes aggregated governance

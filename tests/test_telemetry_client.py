@@ -1,5 +1,5 @@
-# Copyright (c) Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Tests for the anonymous telemetry emitter (src/telemetry_client.py)."""
 
 from __future__ import annotations

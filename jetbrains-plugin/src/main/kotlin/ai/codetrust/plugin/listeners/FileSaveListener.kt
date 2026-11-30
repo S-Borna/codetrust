@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Said Borna. All rights reserved.
+// Copyright (c) 2026 Said Borna.
 package ai.codetrust.plugin.listeners
 
 import ai.codetrust.plugin.services.CodeTrustScanService

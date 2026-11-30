@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Red Team — adversarial robustness testing for EU AI Act Article 15.
 
 Runs automated evasion attempts against CodeTrust's own enforcement layers.

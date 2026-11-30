@@ -1,5 +1,5 @@
-// Copyright (c) Said Borna. All rights reserved.
-// Proprietary — see LICENSE for terms.
+// Copyright (c) Said Borna.
+// Licensed under the Apache License, Version 2.0. See LICENSE.
 /**
  * Unit tests for the embedded offline scanner.
  * Verifies all 49 rules: 40 regex + 9 file-level checks.

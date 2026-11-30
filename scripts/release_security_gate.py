@@ -1,11 +1,11 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
-"""Release security gate — automated pre-release IP/security checks.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
+"""Release security gate — automated pre-release security checks.
 
 Run: python scripts/release_security_gate.py
 Exit code 0 = all gates pass, 1 = one or more gates FAIL.
 
-This script enforces the IP & Security Gates defined in
+This script enforces the release security gates defined in
 docs/RELEASE_CHECKLIST.md. It MUST pass before every release.
 
 Individual gate: python scripts/release_security_gate.py --check headers
@@ -13,10 +13,13 @@ Individual gate: python scripts/release_security_gate.py --check headers
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 import subprocess
 import sys
+import tarfile
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,30 +44,69 @@ SECRETS_PATTERNS: list[str] = [
     r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----",
 ]
 
+# Files that must never ship in a package (secrets, keys, local env)
+SECRET_FILE_PATTERNS: list[str] = [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    "id_rsa",
+    "id_ed25519",
+    "credentials.json",
+    ".pypirc",
+    ".npmrc",
+]
+SECRET_FILE_ALLOW: set[str] = {".env.example"}
 
-def gate_s1_no_sdist() -> tuple[str, str]:
-    """Gate S1: Verify pyproject.toml blocks sdist distribution."""
+
+def _is_secret_file(path: str) -> bool:
+    """True if a packaged path looks like a secret, key or local env file."""
+    name = path.rstrip("/").rsplit("/", 1)[-1]
+    if name in SECRET_FILE_ALLOW:
+        return False
+    return any(fnmatch.fnmatch(name, pattern) for pattern in SECRET_FILE_PATTERNS)
+
+
+def gate_s1_sdist_source() -> tuple[str, str]:
+    """Gate S1: Verify the sdist ships the source and no secret files."""
     pyproject = ROOT / "pyproject.toml"
     if not pyproject.exists():
         return FAIL, "pyproject.toml not found"
 
-    text = pyproject.read_text()
-
-    if '[tool.hatch.build.targets.sdist]' not in text:
+    data = tomllib.loads(pyproject.read_text())
+    targets = data.get("tool", {}).get("hatch", {}).get("build", {}).get("targets", {})
+    sdist = targets.get("sdist")
+    if sdist is None:
         return FAIL, "Missing [tool.hatch.build.targets.sdist] section"
 
-    if 'exclude = ["*"]' not in text:
-        return FAIL, 'sdist section must have exclude = ["*"]'
+    if "*" in sdist.get("exclude", []):
+        return FAIL, 'sdist excludes everything (exclude = ["*"]), the source is not shipped'
 
-    # Check dist/ for stale .tar.gz
+    include = sdist.get("include", [])
+    if not any(entry.strip("/") == "src" for entry in include):
+        return FAIL, 'sdist include must list "/src"'
+
+    listed_secrets = [p for p in [*include, *sdist.get("artifacts", [])] if _is_secret_file(p)]
+    if listed_secrets:
+        return FAIL, f"sdist config lists secret files: {', '.join(listed_secrets)}"
+
+    # Inspect any built sdist in dist/
     dist_dir = ROOT / "dist"
-    if dist_dir.exists():
-        tar_files = list(dist_dir.glob("*.tar.gz"))
-        if tar_files:
-            names = ", ".join(f.name for f in tar_files)
-            return WARN, f"Stale .tar.gz in dist/: {names} — delete before publishing"
+    tar_files = sorted(dist_dir.glob("*.tar.gz")) if dist_dir.exists() else []
+    for tar_file in tar_files:
+        with tarfile.open(tar_file) as tf:
+            names = tf.getnames()
+        secrets = [n for n in names if _is_secret_file(n)]
+        if secrets:
+            return FAIL, f"{tar_file.name} contains secret files: {', '.join(secrets[:5])}"
+        if not any("/src/" in n and n.endswith(".py") for n in names):
+            return FAIL, f"{tar_file.name} contains no Python source under src/"
 
-    return PASS, "sdist blocked in pyproject.toml"
+    if tar_files:
+        return PASS, f"sdist ships src/, {len(tar_files)} built sdist(s) checked, no secret files"
+    return PASS, "sdist ships src/ and lists no secret files (no built sdist in dist/)"
 
 
 def gate_s2_copyright_headers() -> tuple[str, str]:
@@ -191,21 +233,30 @@ def gate_s5_license_validation() -> tuple[str, str]:
 
 
 def gate_s6_cla() -> tuple[str, str]:
-    """Gate S6: Verify CLA is in place."""
-    cla = ROOT / "CLA.md"
+    """Gate S6: Verify contribution terms are in place.
+
+    Contributions are licensed inbound=outbound under Apache-2.0 (no CLA).
+    LICENSE must carry the Apache License 2.0 text and CONTRIBUTING.md must
+    state that contributions are licensed under it.
+    """
+    license_file = ROOT / "LICENSE"
     contributing = ROOT / "CONTRIBUTING.md"
 
-    if not cla.exists():
-        return FAIL, "CLA.md not found"
+    if not license_file.exists():
+        return FAIL, "LICENSE not found"
+
+    license_text = license_file.read_text()
+    if "Apache License" not in license_text or "Version 2.0" not in license_text:
+        return FAIL, "LICENSE is not the Apache License 2.0 text"
 
     if not contributing.exists():
         return FAIL, "CONTRIBUTING.md not found"
 
     contrib_text = contributing.read_text()
-    if "CLA" not in contrib_text and "Contributor License" not in contrib_text:
-        return FAIL, "CONTRIBUTING.md does not reference CLA"
+    if "Apache License" not in contrib_text:
+        return FAIL, "CONTRIBUTING.md does not state Apache-2.0 contribution terms"
 
-    return PASS, "CLA.md present, CONTRIBUTING.md references it"
+    return PASS, "LICENSE is Apache-2.0, CONTRIBUTING.md states contribution terms"
 
 
 def gate_s7_no_secrets() -> tuple[str, str]:
@@ -316,12 +367,12 @@ def gate_s9_server_side_rules() -> tuple[str, str]:
 def run_all_gates() -> bool:
     """Run all security gates and print results."""
     gates = [
-        ("S1: No sdist distribution", gate_s1_no_sdist),
+        ("S1: Source distribution ships source", gate_s1_sdist_source),
         ("S2: Copyright headers", gate_s2_copyright_headers),
         ("S3: Source maps disabled", gate_s3_source_maps_disabled),
         ("S4: Extension minified", gate_s4_extension_minified),
         ("S5: License validation", gate_s5_license_validation),
-        ("S6: CLA in place", gate_s6_cla),
+        ("S6: Contribution terms in place", gate_s6_cla),
         ("S7: No secrets in source", gate_s7_no_secrets),
         ("S8: Production mode hard-fail", gate_s8_production_mode),
         ("S9: Server-side rule delivery", gate_s9_server_side_rules),
@@ -362,7 +413,7 @@ def run_all_gates() -> bool:
 def run_single_gate(name: str) -> bool:
     """Run a single gate by keyword."""
     gate_map: dict[str, object] = {
-        "sdist": gate_s1_no_sdist,
+        "sdist": gate_s1_sdist_source,
         "headers": gate_s2_copyright_headers,
         "sourcemaps": gate_s3_source_maps_disabled,
         "minified": gate_s4_extension_minified,

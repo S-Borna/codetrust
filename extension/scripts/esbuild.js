@@ -1,11 +1,11 @@
-// Copyright (c) Said Borna. All rights reserved.
-// Proprietary — see LICENSE for terms.
+// Copyright (c) Said Borna.
+// Licensed under the Apache License, Version 2.0. See LICENSE.
 
 /**
  * esbuild configuration for CodeTrust VS Code extension.
  *
- * Bundles all TypeScript source into a single minified file.
- * Purpose: IP protection — prevents trivial source extraction from .vsix.
+ * Bundles all TypeScript source into a single minified file so the
+ * extension loads fast and the .vsix stays small.
  *
  * Usage:
  *   npm run bundle       (production — minified, no source maps)
@@ -34,7 +34,7 @@ const buildOptions = {
     sourcemap: false,
     legalComments: "none",
     banner: {
-        js: "// Copyright (c) Said Borna. All rights reserved. Proprietary.",
+        js: "// Copyright (c) Said Borna. Licensed under the Apache License, Version 2.0.",
     },
     define: {
         "process.env.NODE_ENV": '"production"',

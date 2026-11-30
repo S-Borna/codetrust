@@ -4,7 +4,7 @@
     "description": "AI Governance Enforcement Platform — real-time agent interception, 2,928 scan rules, 9 enforcement layers, guided remediation. Intercepts AI agent actions BEFORE execution. Hallucination detection, PII protection, agent integrity verification.",
     "version": "4.2.0",
     "publisher": "SaidBorna",
-    "license": "SEE LICENSE IN LICENSE",
+    "license": "Apache-2.0",
     "icon": "images/icon.png",
     "homepage": "https://codetrust.ai",
     "repository": {

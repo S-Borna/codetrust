@@ -1,5 +1,5 @@
-# Copyright (c) Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Extended auto-fix recipes — 15+ automated code fixes.
 
 Each recipe maps to an existing anti-pattern rule_id and applies

@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Policy engine — configurable governance rules for AI agent behavior.
 
 Policies define what an AI agent is allowed to do within a workspace.

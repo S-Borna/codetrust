@@ -1,4 +1,4 @@
-# Copyright (c) Said Borna. All rights reserved.
+# Copyright (c) Said Borna.
 # Multi-stage Dockerfile for Next.js standalone dashboard
 
 FROM node:20-alpine AS base

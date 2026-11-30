@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Taint analysis source/sink definitions for data flow tracking.
 
 Defines taxonomies of taint sources (where untrusted data enters),

@@ -1,4 +1,4 @@
-// Copyright (c) Said Borna. All rights reserved.
+// Copyright (c) Said Borna.
 /**
  * Pings IndexNow API to notify Bing (and other search engines) of updated URLs.
  * Run after git push: node scripts/indexnow-ping.mjs

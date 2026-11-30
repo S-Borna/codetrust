@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Client version advisory middleware.
 
 Never blocks requests. It logs warnings for missing/outdated client versions

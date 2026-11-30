@@ -87,4 +87,4 @@ Python, JavaScript, TypeScript, Go, Rust, Java, C#, C/C++, Ruby, PHP, Shell, Pow
 
 ---
 
-**License** — Proprietary. Copyright (c) 2026 Said Borna. All rights reserved.
+**License** — [Apache License 2.0](LICENSE). Copyright (c) 2026 Said Borna.

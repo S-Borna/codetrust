@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Compile Python source to native extensions via Cython.
 
 Produces .so (Linux/macOS) or .pyd (Windows) files that replace readable .py
@@ -134,8 +134,8 @@ def _create_init_stubs(build_output: Path, src_dir: Path) -> None:
         original = init_file.read_text()
         lines = original.splitlines()
         stub_lines: list[str] = [
-            "# Copyright (c) 2026 Said Borna. All rights reserved.",
-            "# Proprietary — see LICENSE for terms.",
+            "# Copyright (c) 2026 Said Borna.",
+            "# Licensed under the Apache License, Version 2.0. See LICENSE.",
         ]
         # Keep docstring if present
         in_docstring = False

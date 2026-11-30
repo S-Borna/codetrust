@@ -1,4 +1,4 @@
-# Copyright (c) Said Borna. All rights reserved.
+# Copyright (c) Said Borna.
 """Complete CodeTrust rule catalog with SARIF-oriented metadata."""
 
 from src.models.enums import Severity

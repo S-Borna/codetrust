@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """LLM Cost Tracking Engine — per-developer, per-team cost analysis.
 
 Tracks token usage across models/providers, calculates costs from a

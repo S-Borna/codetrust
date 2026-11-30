@@ -1,4 +1,4 @@
-# Copyright (c) Said Borna. All rights reserved.
+# Copyright (c) Said Borna.
 """Unified session token service — cross-surface audit chain.
 
 Issues session tokens that span IDE, CLI, CI, and API surfaces,

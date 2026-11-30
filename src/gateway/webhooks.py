@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Gateway webhook notifications — alert external systems on governance events.
 
 Sends real-time alerts to Slack, Microsoft Teams, PagerDuty, or generic

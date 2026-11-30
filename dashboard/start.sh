@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) Said Borna. All rights reserved.
+# Copyright (c) Said Borna.
 # Startup script: run Prisma migrations then start Next.js server
 
 echo "Starting Next.js server..."

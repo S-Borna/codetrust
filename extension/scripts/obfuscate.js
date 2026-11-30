@@ -1,5 +1,5 @@
-// Copyright (c) Said Borna. All rights reserved.
-// Proprietary — see LICENSE for terms.
+// Copyright (c) Said Borna.
+// Licensed under the Apache License, Version 2.0. See LICENSE.
 
 /**
  * Post-build obfuscation for CodeTrust VS Code extension.
@@ -24,7 +24,7 @@ const path = require("path");
 
 const BUNDLE_PATH = path.join(__dirname, "..", "out", "extension.js");
 const COPYRIGHT_BANNER =
-    "// Copyright (c) Said Borna. All rights reserved. Proprietary.\n";
+    "// Copyright (c) Said Borna. Licensed under the Apache License, Version 2.0.\n";
 
 /** @type {import('javascript-obfuscator').ObfuscatorOptions} */
 const OBFUSCATION_OPTIONS = {

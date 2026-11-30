@@ -51,4 +51,4 @@ The plugin ZIP will be in `build/distributions/`.
 
 ## License
 
-Copyright (c) 2026 Said Borna. All rights reserved. See LICENSE.
+Copyright (c) 2026 Said Borna. Licensed under the Apache License, Version 2.0. See [LICENSE](../LICENSE).

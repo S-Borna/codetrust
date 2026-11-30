@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Metrics Report — NIST AI RMF Measure function compliance.
 
 Structured metrics in SLO format: target, current, status (MEETING/NOT MEETING).

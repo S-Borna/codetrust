@@ -1,5 +1,5 @@
-// Copyright (c) Said Borna. All rights reserved.
-// Proprietary — see LICENSE for terms.
+// Copyright (c) Said Borna.
+// Licensed under the Apache License, Version 2.0. See LICENSE.
 /**
  * HTTP client for the CodeTrust API.
  * Handles all communication with the Python backend.

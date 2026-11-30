@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Post-publish verification — validates published wheel on PyPI.
 
 Run after every PyPI publish to verify the uploaded artifact is correct.

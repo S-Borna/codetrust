@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """SARIF v2.1.0 output formatter for CodeTrust findings.
 
 Converts CodeTrust Finding objects into SARIF (Static Analysis Results

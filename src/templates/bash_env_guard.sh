@@ -1,6 +1,6 @@
 #!/bin/bash
 # CodeTrust BASH_ENV Guard — real-time command validation
-# Copyright (c) 2026 Said Borna. All rights reserved.
+# Copyright (c) 2026 Said Borna.
 #
 # This file is sourced by bash BEFORE every non-interactive -c command
 # when BASH_ENV points to it. It validates $BASH_EXECUTION_STRING against

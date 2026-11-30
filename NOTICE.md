@@ -1,8 +1,12 @@
-# Third-Party Notices
+# NOTICE
 
-CodeTrust is proprietary software (see [LICENSE](LICENSE)) that depends on
-open-source components. This file lists direct runtime dependencies and their
-licenses, as required for attribution under their respective terms.
+CodeTrust
+Copyright 2026 Said Borna
+
+CodeTrust is licensed under the Apache License, Version 2.0 (see
+[LICENSE](LICENSE)). It depends on open-source components. The sections below
+list its direct runtime dependencies and their licenses, as required for
+attribution under their respective terms.
 
 ## Python (CLI, API, MCP servers)
 

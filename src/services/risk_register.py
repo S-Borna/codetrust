@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Risk Register — formal risk tracking for EU AI Act Article 9 compliance.
 
 Each risk has: ID, title, likelihood (1-5), impact (1-5), score, mitigation,

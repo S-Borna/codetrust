@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Release security gate — automated pre-release IP/security checks.
 
 Run: python scripts/release_security_gate.py
@@ -191,21 +191,30 @@ def gate_s5_license_validation() -> tuple[str, str]:
 
 
 def gate_s6_cla() -> tuple[str, str]:
-    """Gate S6: Verify CLA is in place."""
-    cla = ROOT / "CLA.md"
+    """Gate S6: Verify contribution terms are in place.
+
+    Contributions are licensed inbound=outbound under Apache-2.0 (no CLA).
+    LICENSE must carry the Apache License 2.0 text and CONTRIBUTING.md must
+    state that contributions are licensed under it.
+    """
+    license_file = ROOT / "LICENSE"
     contributing = ROOT / "CONTRIBUTING.md"
 
-    if not cla.exists():
-        return FAIL, "CLA.md not found"
+    if not license_file.exists():
+        return FAIL, "LICENSE not found"
+
+    license_text = license_file.read_text()
+    if "Apache License" not in license_text or "Version 2.0" not in license_text:
+        return FAIL, "LICENSE is not the Apache License 2.0 text"
 
     if not contributing.exists():
         return FAIL, "CONTRIBUTING.md not found"
 
     contrib_text = contributing.read_text()
-    if "CLA" not in contrib_text and "Contributor License" not in contrib_text:
-        return FAIL, "CONTRIBUTING.md does not reference CLA"
+    if "Apache License" not in contrib_text:
+        return FAIL, "CONTRIBUTING.md does not state Apache-2.0 contribution terms"
 
-    return PASS, "CLA.md present, CONTRIBUTING.md references it"
+    return PASS, "LICENSE is Apache-2.0, CONTRIBUTING.md states contribution terms"
 
 
 def gate_s7_no_secrets() -> tuple[str, str]:
@@ -321,7 +330,7 @@ def run_all_gates() -> bool:
         ("S3: Source maps disabled", gate_s3_source_maps_disabled),
         ("S4: Extension minified", gate_s4_extension_minified),
         ("S5: License validation", gate_s5_license_validation),
-        ("S6: CLA in place", gate_s6_cla),
+        ("S6: Contribution terms in place", gate_s6_cla),
         ("S7: No secrets in source", gate_s7_no_secrets),
         ("S8: Production mode hard-fail", gate_s8_production_mode),
         ("S9: Server-side rule delivery", gate_s9_server_side_rules),

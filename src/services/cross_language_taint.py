@@ -1,5 +1,5 @@
-# Copyright (c) 2026 Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) 2026 Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 """Cross-language taint analysis — tracks data flow across HTTP/API boundaries.
 
 The first taint engine that follows tainted data ACROSS programming languages.

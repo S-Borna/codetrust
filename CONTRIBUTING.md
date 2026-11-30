@@ -3,16 +3,10 @@
 Thank you for your interest in contributing to CodeTrust! This guide will help
 you get started.
 
-## Contributor License Agreement (CLA)
-
-**All contributors must sign the [CLA](CLA.md) before their first contribution
-can be merged.** This ensures that intellectual property rights are properly
-assigned and that CodeTrust can continue to be distributed under its
-proprietary license.
-
-To sign, include the following statement in your first pull request:
-
-> I have read the CLA and I agree to its terms.
+CodeTrust is open source under the [Apache License 2.0](LICENSE). Bug reports,
+ideas, documentation fixes and code are all welcome, and no contributor
+agreement is needed. See [License](#license) below for how contributions are
+licensed.
 
 ## Code of Conduct
 
@@ -31,8 +25,8 @@ interactions.
 ### Development Setup
 
 ```bash
-# Clone the repository (private)
-# Request access via the website, then clone using your internal remote URL
+# Clone the repository (or your fork)
+git clone https://github.com/S-Borna/codetrust.git
 cd codetrust
 
 # Create virtual environment
@@ -62,13 +56,13 @@ npm run compile
 
 ### Reporting Bugs
 
-1. Report issues privately (the repository is not public)
+1. Open an issue on GitHub using the bug report template
 2. Include: Python version, OS, steps to reproduce, expected vs actual behavior
-3. Website: <https://codetrust.ai>
+3. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue
 
 ### Suggesting Features
 
-1. Send feature requests privately (the repository is not public)
+1. Open an issue on GitHub using the feature request template
 2. Describe the use case, not just the solution
 3. Be specific about which component (CLI, API, Extension, Gateway)
 
@@ -136,11 +130,12 @@ The codebase is organized into four main components:
 - **Dashboard** — Next.js web dashboard
 - **Action** — GitHub Action for CI/CD
 
-Contributors with repository access can explore the source layout directly.
+Each component lives in its own top-level directory: `src/` (backend),
+`extension/`, `dashboard/` and `action/`.
 
 ## Adding a New Rule
 
-Detailed instructions for adding rules are available in the internal development guide. At a high level:
+At a high level:
 
 1. Add the rule definition in the backend scanning engine
 2. Add the matching rule in the VS Code extension scanner
@@ -149,8 +144,10 @@ Detailed instructions for adding rules are available in the internal development
 
 ## License
 
-CodeTrust is proprietary software. By contributing, you agree that your
-contributions will be licensed under the same terms as the project.
+CodeTrust is licensed under the [Apache License, Version 2.0](LICENSE). Unless
+you state otherwise, any contribution you intentionally submit for inclusion in
+the project is licensed under the same terms, as described in section 5 of the
+license. No separate contributor agreement is required.
 
 ## Questions?
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copyright (c) Said Borna. All rights reserved.
-# Proprietary — see LICENSE for terms.
+# Copyright (c) Said Borna.
+# Licensed under the Apache License, Version 2.0. See LICENSE.
 
 set -euo pipefail
 

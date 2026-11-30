@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Said Borna. All rights reserved.
+// Copyright (c) 2026 Said Borna.
 package ai.codetrust.plugin.settings
 
 import com.intellij.openapi.options.Configurable
